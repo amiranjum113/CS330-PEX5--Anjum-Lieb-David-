@@ -21,10 +21,13 @@ import java.io.IOException;
   */
 public class PvZ6 extends JPanel {
 
+  //SCALING THE GAME TO HAVE MULTIPLE ROWS
   static final int GAME_SPEED = 30; // expressed in frames per second (larger numbers go faster)
 
-  static final int NUM_ROWS = 1;
-  static final int NUM_COLS = 8;
+  static final int NUM_ROWS = 5; //changing it to 5 rows
+  static final int NUM_COLS = 9;
+  public static final int LAWN_START_X = 50;
+  public static final int LAWN_START_Y = 120;
 
   static final int LAWN_SIZE = 60;
   static final int LAWN_LEFT_EDGE = 100;

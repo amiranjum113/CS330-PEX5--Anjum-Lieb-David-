@@ -37,6 +37,17 @@ public class Zombie{
     observerManager = new ObserverManager();
   }
 
+  public Zombie (int X, int Y, int size, ObserverManager observerManager){
+    this.xPos = X;
+    this.yPos = Y;
+    this.size = size;
+    this.observerManager = observerManager;
+    speed = PvZ6.ZOMBIE_SPEED;
+    moveCounter = speed;
+    image = PvZ6.loadImage("ZombieHD.png");
+    observerManager = new ObserverManager();
+  }
+
   public int getX(){
     return this.xPos;
   }

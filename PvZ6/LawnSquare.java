@@ -45,7 +45,7 @@ class LawnSquare {
         sunCollect.getInstance().decrementSun(10);
         //modify to attach the plant to observer manager list of zombie
         if (plant instanceof Observer){
-          PvZ6.game.getZombie().addObserver((Observer) plant);
+          PvZ6.game.getObserverManager().attach((Observer) plant);
         }
       }
     }
