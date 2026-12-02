@@ -41,6 +41,8 @@ public class PvZ6 extends JPanel {
   final static int PEASHOOTER_HEALTH = GAME_SPEED * 10;
   final static int PEASHOOTER_COUNTDOWN = GAME_SPEED * 3;
 
+  final static int WALNUT_HEALTH = GAME_SPEED * 20;
+
   final static int SUNFLOWER_HEALTH = 10;
   final static int SUN_TIME_DELAY = GAME_SPEED * 15; // about 15 seconds
 
