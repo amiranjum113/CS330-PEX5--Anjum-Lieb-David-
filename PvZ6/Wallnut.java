@@ -33,6 +33,7 @@ class Wallnut extends Plant {
     return false;
   }
 
+  //not implemented since wallnut does not collect suns
   public void collectSun(){
 
   }
