@@ -70,7 +70,7 @@ class Game{
       int spawnX = PvZ6.NUM_COLS * PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE;
       int spawnY = (randomLane + 1)* PvZ6.LAWN_SIZE;
 
-      zombies.add(new Zombie(spawnX, spawnY, 60, observerManager));
+      zombies.add(new Zombie(spawnX, spawnY, 40, observerManager));
    }
 
    public void draw(){

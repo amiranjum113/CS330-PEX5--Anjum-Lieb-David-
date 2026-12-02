@@ -19,7 +19,7 @@ public class Zombie{
   // counter resets
   private int moveCounter;
   private ObserverManager observerManager;
-  private int health;
+  private int health = 60;
 
   public Zombie(int xPos, int yPos) {
     this(xPos, yPos, 60);
@@ -30,7 +30,6 @@ public class Zombie{
     this.xPos = xPos;
     this.yPos = yPos;
     this.size = size;
-    this.health = 40;
     speed = PvZ6.ZOMBIE_SPEED;
     moveCounter = speed;
     image = PvZ6.loadImage("ZombieHD.png");
