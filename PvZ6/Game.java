@@ -109,6 +109,15 @@ class Game{
          zombieSpawnTimer = 300;
       }
 
+      for (Zombie z : zombies) {
+         if (z.getX() <= PvZ6.LAWN_LEFT_EDGE) {
+            PvZ6.noLoop();
+            System.out.println("You Lose!");
+            System.exit(0);
+            return;
+    }
+}
+
       Iterator<Pea> it = pea.iterator();
       while (it.hasNext()){
          Pea p = it.next();
