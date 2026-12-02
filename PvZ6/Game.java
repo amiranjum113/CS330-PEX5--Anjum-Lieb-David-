@@ -13,6 +13,7 @@ class Game{
 
    private PlantButton sunFlowerButton;
    private PlantButton peaShooterButton;
+   private PlantButton wallnutButton;
    private PlantButtonController plantButtonController;
    private collisionDetect collisionStrategy;
 
@@ -43,9 +44,11 @@ class Game{
    private void initialize(){
       sunFlowerButton = new SunflowerButton(30, 10, 300, 300);
       peaShooterButton = new PeashooterButton(30, 60, 500, 0);
+      wallnutButton = new WallnutButton(30, 110, 200, 0);
       plantButtonController = PlantButtonController.getInstance();
       plantButtonController.registerButtonOne(sunFlowerButton);
       plantButtonController.registerButtonOne(peaShooterButton);
+      plantButtonController.registerButtonOne(wallnutButton);
 
       observerManager = new ObserverManager();
 
@@ -86,6 +89,8 @@ class Game{
       sunFlowerButton.draw();
       peaShooterButton.update();
       peaShooterButton.draw();
+      wallnutButton.update();
+      wallnutButton.draw();
 
       for(int row =0; row<PvZ6.NUM_ROWS; row++){
          for(int col = 0; col<PvZ6.NUM_COLS; col++){
@@ -140,6 +145,7 @@ class Game{
    public void mouseClicked() {
       sunFlowerButton.checkMouseClick();
       peaShooterButton.checkMouseClick();
+      wallnutButton.checkMouseClick();
       for(int row =0; row<PvZ6.NUM_ROWS; row++){
          for(int col = 0; col<PvZ6.NUM_COLS; col++){
             lawn[row][col].mouseClick();
