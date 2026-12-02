@@ -115,8 +115,8 @@ class Game{
             System.out.println("You Lose!");
             System.exit(0);
             return;
-    }
-}
+         }
+      }
 
       Iterator<Pea> it = pea.iterator();
       while (it.hasNext()){
