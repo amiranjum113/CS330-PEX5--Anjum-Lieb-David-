@@ -21,6 +21,16 @@ class LawnSquare {
     plant = null;
   }
 
+  public Plant getPlant(){
+    return plant;
+  }
+  public int getXPos(){
+    return xPos;
+  }
+  public int getYPos(){
+    return yPos;
+  }
+
   public void draw() {
     if (((xPos+yPos)/size)%2 ==1) {
       PvZ6.fill(0, 200, 0);
@@ -60,6 +70,9 @@ class LawnSquare {
   /** you can take the plant out of a lawnSquare
     */
   public void removePlant() {
+    if (plant instanceof Observer){
+      PvZ6.game.getObserverManager().detach((Observer) plant);
+    }
     plant = null;
   }
 

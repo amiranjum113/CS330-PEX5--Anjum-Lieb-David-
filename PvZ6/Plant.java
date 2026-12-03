@@ -25,11 +25,8 @@ import java.awt.image.BufferedImage;
     this.yPos = yPos;
   }
 
-  public void zombieBitMe(){
-    health--;
-    if(health <= 0){
-      die();
-    }
+  public void takeDamage(int damage){
+    health-=damage;
   }
 
   /* this method isn't actually needed
@@ -44,6 +41,10 @@ import java.awt.image.BufferedImage;
 
   public void die(){
     // TODO: remove from lawnSquare
+  }
+
+  public int getHealth(){
+    return health;
   }
 
   abstract public void collectSun();

@@ -140,6 +140,37 @@ class Game{
             }
          }
       }
+
+      for (Zombie z: zombies){
+         boolean touchingPlant = false;
+         for (int row=0; row<PvZ6.NUM_ROWS; row++){
+            for (int col=0; col<PvZ6.NUM_COLS;col++){
+               LawnSquare ls = lawn[row][col];
+               Plant p = ls.getPlant();
+
+               if (p!=null
+               && z.getY()==ls.getYPos()+PvZ6.LAWN_SIZE
+               && z.getX()<=ls.getXPos()+PvZ6.LAWN_SIZE
+               && z.getX() + 40 >= ls.getXPos()){
+                  touchingPlant = true;
+                  z.setEating(touchingPlant);
+                  p.takeDamage(1);
+                  
+                  if (p.getHealth()<=0){
+                     ls.removePlant();
+                     z.setEating(false);
+                  }
+                  break;
+               }
+            }
+            if (touchingPlant){
+               break;
+            }
+         }
+         if (!touchingPlant){
+            z.setEating(false);
+         }
+      }
    }
 
    public void mouseClicked() {

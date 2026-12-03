@@ -13,6 +13,7 @@ public class Zombie{
   private int size;
   private BufferedImage image;
   private int speed;
+  private boolean isEating = false;
   // moveCounter counts down, when
   // the value reaches zero, the
   // zombie moves forward one and the
@@ -47,6 +48,10 @@ public class Zombie{
     observerManager = new ObserverManager();
   }
 
+  public void setEating(boolean eating){
+    this.isEating = eating;
+  }
+
   public int getX(){
     return this.xPos;
   }
@@ -73,11 +78,15 @@ public class Zombie{
   }
 
   public void update(){
-    moveCounter--;
-    if(moveCounter == 0){
-      xPos -= 1;
-      moveCounter = speed;
-      this.observerManager.notifyObservers(this);
+    //if the zombie is not eating it will behave normally
+    //if it is eating it will stop updating
+    if (!isEating){
+      moveCounter--;
+      if(moveCounter == 0){
+        xPos -= 1;
+        moveCounter = speed;
+        this.observerManager.notifyObservers(this);
+      }
     }
   }
 

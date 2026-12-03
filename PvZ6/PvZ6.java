@@ -26,8 +26,6 @@ public class PvZ6 extends JPanel {
 
   static final int NUM_ROWS = 5; //changing it to 5 rows
   static final int NUM_COLS = 9;
-  public static final int LAWN_START_X = 50;
-  public static final int LAWN_START_Y = 120;
 
   static final int LAWN_SIZE = 60;
   static final int LAWN_LEFT_EDGE = 100;
